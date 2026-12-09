@@ -36,7 +36,7 @@ let links: NavBarLink[] = navBarConfig.links.map(
                           class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"
                 >
                     <div class="flex items-center">
-                        {l.name}
+                        <span data-i18n={l.i18nKey}>{l.name}</span>
                         {l.external && <Icon name="fa6-solid:arrow-up-right-from-square" class="text-[0.875rem] transition -translate-y-[1px] ml-1 text-black/[0.2] dark:text-white/[0.2]"></Icon>}
                     </div>
                 </a>;
@@ -50,6 +50,10 @@ let links: NavBarLink[] = navBarConfig.links.map(
                         <Icon name="material-symbols:palette-outline" class="text-[1.25rem]"></Icon>
                     </button>
             )}
+            <button aria-label="Language" data-i18n-attr="aria-label:language" id="lang-switch"
+                    class="btn-plain scale-animation rounded-lg h-11 min-w-11 px-2 text-sm font-bold active:scale-90">
+                <span data-i18n="switchLanguage">中文</span>
+            </button>
             <LightDarkSwitch client:only="svelte"></LightDarkSwitch>
             <button aria-label="Menu" name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 md:!hidden" id="nav-menu-switch">
                 <Icon name="material-symbols:menu-rounded" class="text-[1.25rem]"></Icon>

@@ -32,6 +32,9 @@ enum I18nKey {
 	author = "author",
 	publishedAt = "publishedAt",
 	license = "license",
+
+	language = "language",
+	switchLanguage = "switchLanguage",
 }
 
 export default I18nKey;

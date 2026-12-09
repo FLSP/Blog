@@ -54,6 +54,8 @@ export type NavBarLink = {
 	name: string;
 	url: string;
 	external?: boolean;
+	// i18n key used to translate `name` when the language is switched at runtime
+	i18nKey?: string;
 };
 
 export type NavBarConfig = {

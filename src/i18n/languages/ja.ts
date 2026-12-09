@@ -35,4 +35,7 @@ export const ja: Translation = {
 	[Key.author]: "作者",
 	[Key.publishedAt]: "公開日",
 	[Key.license]: "ライセンス",
+
+	[Key.language]: "言語",
+	[Key.switchLanguage]: "中文",
 };

@@ -35,4 +35,7 @@ export const es: Translation = {
 	[Key.author]: "Autor",
 	[Key.publishedAt]: "Publicado el",
 	[Key.license]: "Licencia",
+
+	[Key.language]: "Idioma",
+	[Key.switchLanguage]: "中文",
 };

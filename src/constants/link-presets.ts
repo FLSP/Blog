@@ -5,14 +5,17 @@ import { LinkPreset, type NavBarLink } from "@/types/config";
 export const LinkPresets: { [key in LinkPreset]: NavBarLink } = {
 	[LinkPreset.Home]: {
 		name: i18n(I18nKey.home),
+		i18nKey: I18nKey.home,
 		url: "/",
 	},
 	[LinkPreset.About]: {
 		name: i18n(I18nKey.about),
+		i18nKey: I18nKey.about,
 		url: "/about/",
 	},
 	[LinkPreset.Archive]: {
 		name: i18n(I18nKey.archive),
+		i18nKey: I18nKey.archive,
 		url: "/archive/",
 	},
 };

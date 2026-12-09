@@ -42,7 +42,31 @@ export function getTranslation(lang: string): Translation {
 	return map[lang.toLowerCase()] || defaultTranslation;
 }
 
+// Build-time translation (used by Astro components rendered at build).
 export function i18n(key: I18nKey): string {
 	const lang = siteConfig.lang || "en";
 	return getTranslation(lang)[key];
+}
+
+// Runtime language switching (client side). The language chosen by the user
+// is stored in localStorage; when nothing is stored the site default is used.
+export const LANG_STORAGE_KEY = "siteLang";
+
+export function getCurrentLang(): string {
+	if (typeof window !== "undefined") {
+		const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+		if (stored) {
+			return stored;
+		}
+	}
+	return siteConfig.lang || "en";
+}
+
+export function isChineseLang(lang: string): boolean {
+	return lang.toLowerCase().startsWith("zh");
+}
+
+// Translation for the current (user-selected) language.
+export function t(key: I18nKey): string {
+	return getTranslation(getCurrentLang())[key];
 }
