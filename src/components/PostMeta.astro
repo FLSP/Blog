@@ -1,5 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
+import avatar from "@assets/images/theme.jpg";
+import { profileConfig } from "../config";
 import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
 import { formatDateToYYYYMMDD } from "../utils/date-utils";
@@ -13,6 +16,7 @@ interface Props {
 	category: string | null;
 	hideTagsForMobile?: boolean;
 	hideUpdateDate?: boolean;
+	showAuthor?: boolean;
 }
 const {
 	published,
@@ -21,11 +25,21 @@ const {
 	category,
 	hideTagsForMobile = false,
 	hideUpdateDate = false,
+	showAuthor = false,
 } = Astro.props;
 const className = Astro.props.class;
 ---
 
 <div class:list={["flex flex-wrap text-neutral-500 dark:text-neutral-400 items-center gap-4 gap-x-4 gap-y-2", className]}>
+    <!-- author -->
+    {showAuthor && (
+        <div class="flex items-center">
+            <Image src={avatar} alt={profileConfig.name} width={24} height={24}
+                   class="h-6 w-6 rounded-full object-cover mr-2" />
+            <span class="text-50 text-sm font-medium">{profileConfig.name}</span>
+        </div>
+    )}
+
     <!-- publish date -->
     <div class="flex items-center">
         <div class="meta-icon"
