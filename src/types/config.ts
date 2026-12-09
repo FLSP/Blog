@@ -70,6 +70,7 @@ export type ProfileConfig = {
 		name: string;
 		url: string;
 		icon: string;
+		qrcode?: string; // If set, clicking the icon shows this QR code image instead of opening `url`
 	}[];
 };
 

@@ -24,9 +24,24 @@ const config = profileConfig;
         <div class="text-center text-neutral-400 mb-2.5 transition">{config.bio}</div>
         <div class="flex flex-wrap gap-2 justify-center mb-1">
             {config.links.length > 1 && config.links.map(item =>
+                    item.qrcode ? (
+                        <button type="button" aria-label={item.name} data-qr-open={`qr-${item.name.toLowerCase()}`}
+                                class="btn-regular rounded-lg h-10 w-10 active:scale-90">
+                            <Icon name={item.icon} class="text-[1.5rem]"></Icon>
+                        </button>
+                    ) : (
                     <a rel="me" aria-label={item.name} href={item.url} target="_blank" class="btn-regular rounded-lg h-10 w-10 active:scale-90">
                         <Icon name={item.icon} class="text-[1.5rem]"></Icon>
                     </a>
+                    )
+            )}
+            {config.links.filter(item => item.qrcode).map(item =>
+                    <dialog id={`qr-${item.name.toLowerCase()}`} data-qr
+                            class="rounded-xl p-4 bg-white dark:bg-neutral-800 text-center backdrop:bg-black/50">
+                        <div class="font-bold mb-2 dark:text-neutral-50">{item.name}</div>
+                        <img src={item.qrcode} alt={`${item.name} QR code`} class="w-56 h-56 mx-auto rounded-lg" />
+                        <button type="button" data-qr-close class="btn-regular rounded-lg h-9 px-4 mt-3 font-bold">Close</button>
+                    </dialog>
             )}
             {config.links.length == 1 && <a rel="me" aria-label={config.links[0].name} href={config.links[0].url} target="_blank"
                                             class="btn-regular rounded-lg h-10 gap-2 px-3 font-bold active:scale-95">
@@ -36,4 +51,18 @@ const config = profileConfig;
         </div>
     </div>
 </div>
+
+<script>
+    document.querySelectorAll<HTMLButtonElement>("[data-qr-open]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            (document.getElementById(btn.dataset.qrOpen ?? "") as HTMLDialogElement | null)?.showModal();
+        });
+    });
+    document.querySelectorAll<HTMLDialogElement>("dialog[data-qr]").forEach(dialog => {
+        dialog.addEventListener("click", e => {
+            if (e.target === dialog) dialog.close();
+        });
+        dialog.querySelector<HTMLButtonElement>("[data-qr-close]")?.addEventListener("click", () => dialog.close());
+    });
+</script>
 

@@ -67,6 +67,17 @@ export const profileConfig: ProfileConfig = {
 			icon: "fa6-brands:github",
 			url: "https://github.com/FLSP",
 		},
+		{
+			name: "RSS",
+			icon: "fa6-solid:rss",
+			url: "/rss.xml",
+		},
+		{
+			name: "WeChat",
+			icon: "fa6-brands:weixin",
+			url: "",
+			qrcode: "/wechat.png", // Relative to the /public directory
+		},
 	],
 };
 
