@@ -68,6 +68,11 @@ export const profileConfig: ProfileConfig = {
 			url: "https://github.com/FLSP",
 		},
 		{
+			name: "Email",
+			icon: "fa6-solid:envelope",
+			url: "mailto:yifa.tian@outlook.com",
+		},
+		{
 			name: "RSS",
 			icon: "fa6-solid:rss",
 			url: "/rss.xml",
