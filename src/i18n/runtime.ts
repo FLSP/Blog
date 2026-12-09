@@ -31,6 +31,13 @@ export function applyLanguage(root: ParentNode = document): void {
 		}
 	});
 
+	// Content authored in several languages (e.g. the About page) is marked with
+	// data-lang-section="zh" or "en" and only the matching section is shown.
+	const zh = isChineseLang(getCurrentLang());
+	root.querySelectorAll<HTMLElement>("[data-lang-section]").forEach((el) => {
+		el.hidden = (el.dataset.langSection === "zh") !== zh;
+	});
+
 	document.documentElement.lang = isChineseLang(getCurrentLang()) ? "zh-CN" : "en";
 }
 
