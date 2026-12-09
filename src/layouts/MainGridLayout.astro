@@ -81,9 +81,11 @@ const mainPanelTop = siteConfig.banner.enable
             </a>}
 
 
-            {showSidebar && <SideBar class="mb-4 row-start-2 row-end-3 col-span-2 lg:row-start-1 lg:row-end-2 lg:col-span-1 lg:max-w-[17.5rem] onload-animation" headings={headings}></SideBar>}
+            <!-- The sidebar sits outside the Swup containers, so its visibility is synced from this marker on every page view -->
+            <SideBar class:list={["mb-4 row-start-2 row-end-3 col-span-2 lg:row-start-1 lg:row-end-2 lg:col-span-1 lg:max-w-[17.5rem] onload-animation", {"hidden": !showSidebar}]} headings={headings}></SideBar>
 
             <main id="swup-container" class:list={["transition-swup-fade col-span-2 overflow-hidden", {"lg:col-span-1": showSidebar}]}>
+                <div id="sidebar-mode" data-show-sidebar={String(showSidebar)} class="hidden"></div>
                 <div id="content-wrapper" class="onload-animation">
                     <!-- the overflow-hidden here prevent long text break the layout-->
                     <!-- make id different from windows.swup global property -->

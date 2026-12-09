@@ -362,6 +362,18 @@ function initCustomScrollbar() {
 	});
 }
 
+// Sync the sidebar and grid layout with the page currently shown (see MainGridLayout's #sidebar-mode marker)
+function syncSidebarMode() {
+	const mode = document.getElementById('sidebar-mode');
+	const grid = document.getElementById('main-grid');
+	const sidebar = document.getElementById('sidebar');
+	if (!mode || !grid) return;
+	const show = mode.dataset.showSidebar !== 'false';
+	grid.classList.toggle('grid-cols-[17.5rem_auto]', show);
+	grid.classList.toggle('grid-cols-1', !show);
+	sidebar?.classList.toggle('hidden', !show);
+}
+
 function showBanner() {
 	if (!siteConfig.banner.enable) return;
 
@@ -378,6 +390,7 @@ function init() {
 	// disableAnimation()()		// TODO
 	loadTheme();
 	loadHue();
+	syncSidebarMode();
 	initCustomScrollbar();
 	showBanner();
 }
@@ -440,6 +453,7 @@ const setup = () => {
 	window.swup.hooks.on('page:view', () => {
 		// Re-apply the hue on every navigation so the homepage resets to the default color
 		loadHue();
+		syncSidebarMode();
 		// hide the temp high element when the transition is done
 		const heightExtend = document.getElementById('page-height-extend')
 		if (heightExtend) {
