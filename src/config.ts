@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "Demo Site",
 	lang: "en", // Language code, e.g. 'en', 'zh_CN', 'ja', etc.
 	themeColor: {
-		hue: 35, // Default hue for the theme color, from 0 to 360. e.g. red: 0, orange-red: 35, teal: 200, cyan: 250, pink: 345
+		hue: 30, // Default hue for the theme color, from 0 to 360. e.g. red: 0, orange-red: 30 (matches writings.stephenwolfram.com #c42c1f), teal: 200, cyan: 250, pink: 345
 		fixed: false, // Hide the theme color picker for visitors
 	},
 	banner: {
