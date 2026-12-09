@@ -38,4 +38,6 @@ export const ja: Translation = {
 
 	[Key.language]: "言語",
 	[Key.switchLanguage]: "中文",
+	[Key.profileName]: "Tian's Computing World",
+	[Key.profileBio]: "Tian's Computing World",
 };

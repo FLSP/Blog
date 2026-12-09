@@ -38,4 +38,6 @@ export const en: Translation = {
 
 	[Key.language]: "Language",
 	[Key.switchLanguage]: "中文",
+	[Key.profileName]: "Tian's Computing World",
+	[Key.profileBio]: "Tian's Computing World",
 };

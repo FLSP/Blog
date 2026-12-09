@@ -38,4 +38,6 @@ export const vi: Translation = {
 
 	[Key.language]: "Ngôn ngữ",
 	[Key.switchLanguage]: "中文",
+	[Key.profileName]: "Tian's Computing World",
+	[Key.profileBio]: "Tian's Computing World",
 };

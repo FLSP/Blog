@@ -38,4 +38,6 @@ export const zh_TW: Translation = {
 
 	[Key.language]: "語言",
 	[Key.switchLanguage]: "English",
+	[Key.profileName]: "Tian 的計算世界",
+	[Key.profileBio]: "Tian 的計算世界",
 };

@@ -35,6 +35,9 @@ enum I18nKey {
 
 	language = "language",
 	switchLanguage = "switchLanguage",
+
+	profileName = "profileName",
+	profileBio = "profileBio",
 }
 
 export default I18nKey;
